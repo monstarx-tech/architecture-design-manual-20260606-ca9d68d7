@@ -1,0 +1,181 @@
+:root {
+  /* Color variables as specified in design system */
+  --color-bg: #050913;
+  --color-text: #F4F3EF;
+  --color-accent: #1E5E7A;
+  --color-secondary: #C1874A;
+
+  /* Typography variables */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Space Grotesk', sans-serif;
+
+  /* Spacing base unit */
+  --spacing-base: 4px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;  
+  --spacing-40: 40px;
+  --spacing-64: 64px;
+}
+
+/* Base typography */
+html {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Section padding utilities */
+.section-padding {
+  padding: var(--spacing-64) var(--spacing-24);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: var(--spacing-80) var(--spacing-32);
+  }
+}
+
+/* Container max-width */
+.container {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Typography scales */
+.text-display-large {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.text-display-medium {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.text-caption {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* High water line motif */
+.high-water-line {
+  position: absolute;
+  right: var(--spacing-24);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-accent) 40%,
+    var(--color-accent) 60%,
+    transparent 100%
+  );
+  opacity: 0.6;
+}
+
+.high-water-line::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 45%;
+  right: 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--color-accent);
+  transform: rotate(90deg);
+  transform-origin: top right;
+  white-space: nowrap;
+}
+
+/* Utility classes */
+.text-accent {
+  color: var(--color-accent);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.bg-bg {
+  background-color: var(--color-bg);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+.border-accent {
+  border-color: var(--color-accent);
+}
+
+/* Link styles */
+.link-underline {
+  text-decoration: none;
+  position: relative;
+  color: inherit;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.link-underline.accent::after {
+  background: var(--color-accent);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Image handling */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
